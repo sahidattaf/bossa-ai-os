@@ -31,5 +31,10 @@ export default defineConfig({
     globals: true,
     include: ["tests/integration/**/*.test.ts"],
     testTimeout: 15_000,
+    // All files share one local Supabase database, so they must not run in
+    // parallel: operations.test.ts counts active orders and then calls
+    // get_dashboard_snapshot(), and an order created by
+    // lead-conversions.test.ts between those two calls makes them disagree.
+    fileParallelism: false,
   },
 });
